@@ -1,0 +1,80 @@
+{
+  "name": "whiteboard-codex",
+  "version": "0.1.0",
+  "description": "A shared local Excalidraw whiteboard for Codex.",
+  "type": "module",
+  "bin": {
+    "whiteboard-codex": "bin/whiteboard.js"
+  },
+  "files": [
+    "bin",
+    "templates",
+    "site/public",
+    "NOTICE.md",
+    ".next/standalone"
+  ],
+  "keywords": [
+    "excalidraw",
+    "whiteboard",
+    "codex",
+    "codex-cli",
+    "openai",
+    "agents-md"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KKingmo/whiteboard-codex.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KKingmo/whiteboard-codex/issues"
+  },
+  "homepage": "https://github.com/KKingmo/whiteboard-codex#readme",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/prepare.js",
+    "local:link": "npm link",
+    "local:unlink": "npm unlink -g whiteboard-codex",
+    "publish:check": "npm run lint && npm audit --omit=dev && npm run build && npm pack --dry-run --ignore-scripts",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run publish:check",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "next": "^16.2.10",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "overrides": {
+    "@excalidraw/excalidraw": {
+      "nanoid": "^3.3.11"
+    },
+    "@excalidraw/mermaid-to-excalidraw": {
+      "@mermaid-js/parser": "^1.2.0",
+      "nanoid": "^5.1.16"
+    },
+    "langium": "^4.3.1",
+    "lodash-es": "^4.18.1",
+    "postcss": "^8.5.16",
+    "@babel/core": "^7.29.7",
+    "js-yaml": "^4.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "eslint": "^9",
+    "eslint-config-next": "^16.2.10",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
